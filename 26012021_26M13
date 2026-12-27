@@ -1,0 +1,70 @@
+
+print("===================================")
+print("   PROGRAM PENJUALAN ELEKTRONIK")
+print("===================================")
+
+total_belanja = 0
+
+while True:
+    print("\nDaftar Barang Elektronik:")
+    print("1. Televisi     - Rp2.500.000")
+    print("2. Kulkas       - Rp3.000.000")
+    print("3. Laptop       - Rp5.000.000")
+    print("4. Handphone    - Rp2.000.000")
+
+    # Input pilihan barang
+    pilihan = int(input("\nPilih barang (1-4): "))
+    jumlah = int(input("Masukkan jumlah barang: "))
+
+    # Percabangan
+    if pilihan == 1:
+        nama = "Televisi"
+        harga = 2500000
+    elif pilihan == 2:
+        nama = "Kulkas"
+        harga = 3000000
+    elif pilihan == 3:
+        nama = "Laptop"
+        harga = 5000000
+    elif pilihan == 4:
+        nama = "Handphone"
+        harga = 2000000
+    else:
+        print("Pilihan barang tidak tersedia!")
+        continue
+
+    subtotal = harga * jumlah
+    total_belanja += subtotal
+
+    print("\nBarang:", nama)
+    print("Harga: Rp", harga)
+    print("Jumlah:", jumlah)
+    print("Subtotal: Rp", subtotal)
+
+    # Perulangan untuk membeli lagi
+    lagi = input("\nApakah ingin membeli lagi? (y/t): ")
+
+    if lagi.lower() != "y":
+        break
+
+# Percabangan diskon
+print("\n===================================")
+print("          STRUK PEMBELIAN")
+print("===================================")
+print("Total belanja: Rp", total_belanja)
+
+if total_belanja >= 5000000:
+    diskon = total_belanja * 0.10
+    print("Diskon 10%")
+elif total_belanja >= 3000000:
+    diskon = total_belanja * 0.05
+    print("Diskon 5%")
+else:
+    diskon = 0
+    print("Tidak mendapatkan diskon")
+
+total_bayar = total_belanja - diskon
+
+print("Potongan: Rp", diskon)
+print("Total bayar: Rp", total_bayar)
+print("Terima kasih telah berbelanja!")
